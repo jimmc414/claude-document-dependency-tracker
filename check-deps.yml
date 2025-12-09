@@ -1,0 +1,39 @@
+# .github/workflows/check-deps.yml
+#
+# Validates file dependencies on push and pull request.
+# Catches dependency violations that bypass local pre-commit hooks
+# (e.g., commits from Claude Code web, --no-verify, missing hooks).
+
+name: Check File Dependencies
+
+on:
+  push:
+    branches: ['*']
+  pull_request:
+    branches: ['*']
+
+jobs:
+  check-deps:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2  # Need parent commit for comparison
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: Install dependencies
+        run: pip install pyyaml
+      
+      - name: Check file dependencies
+        run: |
+          if [ -f "FILE_DEPS.yaml" ]; then
+            python scripts/check_deps.py --ci
+          else
+            echo "No FILE_DEPS.yaml found, skipping check"
+          fi

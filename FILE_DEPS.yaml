@@ -1,0 +1,28 @@
+# FILE_DEPS.yaml
+# Tracks relationships between files that must stay synchronized.
+# See CLAUDE.md for protocol details.
+
+dependencies:
+  # Example: Source code with downstream documentation
+  # src/auth.py:
+  #   files:
+  #     - docs/auth.md
+  #     - config/auth.ini
+  #   direction: downstream
+  #   description: "Authentication module - code is source of truth"
+
+  # Example: API spec with bidirectional implementation
+  # api/openapi.yaml:
+  #   files:
+  #     - src/api/routes.py
+  #     - src/api/models.py
+  #   direction: bidirectional
+  #   description: "API spec and implementation - either can drive changes"
+
+  # Example: Config schema and validator
+  # schemas/config.json:
+  #   files:
+  #     - src/config_loader.py
+  #     - docs/configuration.md
+  #   direction: downstream
+  #   description: "Config schema defines structure, code and docs follow"
